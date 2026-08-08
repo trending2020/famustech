@@ -1,1 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Fam'us Tech | Cybersecurity & Digital Technology</title>
+
+    <meta name="description"
+          content="Fam'us Tech provides practical cybersecurity, Python automation and digital technology solutions for individuals, businesses and organizations.">
+
+    <meta name="author" content="Fam'us Tech">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #172033;
+            background: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.96);
+            border-bottom: 1px solid #e7ebf0;
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #123c69;
+        }
+
+        .logo span {
+            color: #1687d9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #344054;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #1687d9;
+        }
+
+        .menu-button {
+            display: none;
+            border: 0;
+            background: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 100px 0 90px;
+            background: linear-gradient(135deg, #f5f9fd, #ffffff);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            color: #1687d9;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.82rem;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(2.6rem, 6vw, 4.7rem);
+            line-height: 1.05;
+            color: #123c69;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #536174;
+            max-width: 680px;
+            margin-bottom: 32px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 21px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #123c69;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0d2f52;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid #cbd5e1;
+            color: #123c69;
+            background: white;
+        }
+
+        .btn-secondary:hover {
+            border-color: #1687d9;
+        }
+
+        .hero-card {
+            background: white;
+            border: 1px solid #e3e9ef;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 18px 50px rgba(18,60,105,0.08);
+        }
+
+        .hero-card h3 {
+            color: #123c69;
+            margin-bottom: 16px;
+        }
+
+        .hero-card ul {
+            list-style: none;
+        }
+
+        .hero-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .hero-card li:last-child {
+            border-bottom: 0;
+        }
+
+        /* SECTIONS */
+
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            max-width: 700px;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            color: #123c69;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #667085;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .service {
+            padding: 28px;
+            border: 1px solid #e4e9ef;
+            border-radius: 12px;
+            background: white;
+            transition: 0.2s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(18,60,105,0.08);
+        }
+
+        .service-icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .service h3 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .service p {
+            color: #667085;
+            font-size: 0.95rem;
+        }
+
+        /* PROJECT */
+
+        .project {
+            background: #f6f9fc;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid #e1e8ef;
+            border-radius: 16px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .project-card h3 {
+            color: #123c69;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #667085;
+            margin-bottom: 20px;
+        }
+
+        .project-panel {
+            background: #123c69;
+            color: white;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .project-panel h4 {
+            margin-bottom: 15px;
+        }
+
+        .project-panel p {
+            color: #dbeafe;
+        }
+
+        /* ABOUT */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .about-box {
+            padding: 30px;
+            border-left: 4px solid #1687d9;
+            background: #f7fafc;
+        }
+
+        .about-box p {
+            color: #596579;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: #123c69;
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #dbeafe;
+            max-width: 680px;
+            margin: 0 auto 28px;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: #123c69;
+        }
+
+        /* CONTACT */
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .contact-card {
+            border: 1px solid #e4e9ef;
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            color: #123c69;
+            margin-bottom: 8px;
+        }
+
+        .contact-card a {
+            color: #1687d9;
+            word-break: break-word;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 28px 0;
+            background: #f7f9fb;
+            border-top: 1px solid #e5eaf0;
+            text-align: center;
+            color: #667085;
+            font-size: 0.9rem;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                border-bottom: 1px solid #e5eaf0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-button {
+                display: block;
+            }
+
+            .hero-grid,
+            .project-card,
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .hero {
+                padding: 70px 0;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">FAM'US <span>TECH</span></a>
+
+            <button class="menu-button" onclick="toggleMenu()" aria-label="Open menu">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+
+            <div>
+                <div class="eyebrow">Cybersecurity • Python • Digital Technology</div>
+
+                <h1>
+                    Practical technology solutions for a safer digital world.
+                </h1>
+
+                <p>
+                    Fam'us Tech helps individuals, businesses and organizations
+                    understand, improve and protect their digital systems through
+                    practical cybersecurity and technology solutions.
+                </p>
+
+                <div class="buttons">
+                    <a class="btn btn-primary"
+                       href="https://wa.me/2348034483856"
+                       target="_blank">
+                        Request a Security Assessment
+                    </a>
+
+                    <a class="btn btn-secondary" href="#projects">
+                        View Our Projects
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <h3>What we focus on</h3>
+
+                <ul>
+                    <li>Website Security & Security Testing</li>
+                    <li>Python & Security Automation</li>
+                    <li>Digital Technology Solutions</li>
+                    <li>Cybersecurity Awareness</li>
+                    <li>Practical Technology Training</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>What We Do</h2>
+
+                <p>
+                    Practical technology services designed to help organizations
+                    understand their digital environment and improve security.
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service">
+                    <div class="service-icon">🔐</div>
+                    <h3>Website Security</h3>
+                    <p>
+                        Basic authorized security health checks and
+                        identification of common security weaknesses.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">🐍</div>
+                    <h3>Python & Automation</h3>
+                    <p>
+                        Practical Python scripts and automation solutions
+                        for repetitive digital and security tasks.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">💻</div>
+                    <h3>Digital Technology</h3>
+                    <p>
+                        Technology support and practical digital solutions
+                        for individuals, schools and organizations.
+                    </p>
+                </div>
+
+                <div class="service">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Security Awareness</h3>
+                    <p>
+                        Practical guidance to help people recognize common
+                        cybersecurity risks and improve security habits.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROJECT -->
+
+    <section class="project" id="projects">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Featured Project</h2>
+
+                <p>
+                    Practical projects are at the heart of how we learn,
+                    experiment and build useful technology.
+                </p>
+            </div>
+
+            <div class="project-card">
+
+                <div>
+                    <h3>🛡️ Aegis Sentinel</h3>
+
+                    <p>
+                        A practical cybersecurity project focused on security
+                        monitoring, automation and defensive capabilities.
+                    </p>
+
+                    <a class="btn btn-primary"
+                       href="https://github.com/trending2020"
+                       target="_blank">
+                        View on GitHub
+                    </a>
+                </div>
+
+                <div class="project-panel">
+                    <h4>Building through practice</h4>
+
+                    <p>
+                        Fam'us Tech focuses on learning by building,
+                        testing systems responsibly and turning technical
+                        knowledge into practical solutions.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>About Fam'us Tech</h2>
+
+                <p>
+                    Technology should solve problems, not create unnecessary
+                    complexity.
+                </p>
+            </div>
+
+            <div class="about-grid">
+
+                <div>
+                    <p>
+                        Fam'us Tech is an emerging technology initiative
+                        focused on cybersecurity, Python development,
+                        digital technologies and practical problem-solving.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        Our approach is simple: learn continuously, build
+                        practical solutions, test responsibly and share
+                        useful knowledge.
+                    </p>
+                </div>
+
+                <div class="about-box">
+                    <p>
+                        <strong>Our approach:</strong><br><br>
+                        Understand the problem.<br>
+                        Build the solution.<br>
+                        Test responsibly.<br>
+                        Improve continuously.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <div class="container">
+
+            <h2>Is your website secure?</h2>
+
+            <p>
+                Request an authorized Website Security Health Check
+                and receive a clear summary of findings and practical
+                recommendations.
+            </p>
+
+            <a class="btn btn-primary"
+               href="https://wa.me/2348034483856"
+               target="_blank">
+                Start a Conversation
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Let's Connect</h2>
+
+                <p>
+                    Have a question, project or security concern?
+                    Get in touch.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <h3>Email</h3>
+                    <a href="mailto:famustech@gmail.com">
+                        famustech@gmail.com
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/2348034483856"
+                       target="_blank">
+                        Chat with Fam'us Tech
+                    </a>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Facebook</h3>
+                    <a href="https://facebook.com/treadyc"
+                       target="_blank">
+                        Connect on Facebook
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        © 2026 Fam'us Tech. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    function toggleMenu() {
+        const nav = document.getElementById("navLinks");
+        nav.classList.toggle("active");
+    }
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.addEventListener("click", () => {
+            document.getElementById("navLinks").classList.remove("active");
+        });
+    });
+</script>
+
+</body>
+</html>
